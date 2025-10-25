@@ -1,0 +1,344 @@
+{
+  "name": "Coach - Webhook → Sheets → Telegram (Rutina)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "coach_datos_rutina",
+        "options": {
+          "responseData": "{   \"status\": \"success\",   \"message\": \"Rutina guardada y enviada correctamente\" }"
+        }
+      },
+      "id": "4f4fb129-7208-412f-8891-20aa091f40ea",
+      "name": "Webhook - Coach App",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        -192
+      ],
+      "webhookId": "5357b729-fa0a-4663-bd10-c56dd4357bf8"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1j7fSMqWvz5Ui6WD1R6Xal58zi6uWvfOLBO93LXe3HtQ",
+          "mode": "list",
+          "cachedResultName": "coach_datos_rutina",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j7fSMqWvz5Ui6WD1R6Xal58zi6uWvfOLBO93LXe3HtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 431005126,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j7fSMqWvz5Ui6WD1R6Xal58zi6uWvfOLBO93LXe3HtQ/edit#gid=431005126"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "{{ $json[\"id\"] }}",
+            "nombre": "{{ $json[\"nombre\"] }}",
+            "apellido": "{{ $json[\"apellido\"] }}",
+            "edad": "{{ $json[\"edad\"] }}",
+            "peso": "{{ $json[\"peso\"] }}",
+            "altura": "{{ $json[\"altura\"] }}",
+            "nivelFitness": "{{ $json[\"nivelFitness\"] }}",
+            "objetivos": "{{ $json[\"objetivos\"] }}",
+            "rutina": "{{ $json[\"rutina\"] }}",
+            "dieta": "{{ $json[\"dieta\"] }}",
+            "desafios": "{{ $json[\"desafios\"] }}",
+            "motivacion": "{{ $json[\"motivacion\"] }}",
+            "recordatorios": "{{ $json[\"recordatorios\"] }}",
+            "fecha": "{{ $json[\"fecha\"] }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "apellido",
+              "displayName": "apellido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "edad",
+              "displayName": "edad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "peso",
+              "displayName": "peso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "altura",
+              "displayName": "altura",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nivelFitness",
+              "displayName": "nivelFitness",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "objetivos",
+              "displayName": "objetivos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rutina",
+              "displayName": "rutina",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dieta",
+              "displayName": "dieta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "desafios",
+              "displayName": "desafios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "motivacion",
+              "displayName": "motivacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recordatorios",
+              "displayName": "recordatorios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "id": "4225c8a7-29c4-40ab-8e21-a477c7bd4f3e",
+      "name": "Google Sheets - Append",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -272,
+        -480
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Jhyuem5wyG7HnTJl",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "7247263890",
+        "text": "=🏋️‍♀️ *Rutina para Dayly:*  \n📅 2025-10-25   \n🎯 Objetivo: Tonificar y aumentar resistencia   \n⚡ Nivel: Intermedio    \n💪 *Rutina de hoy:*   - Calentamiento: 5 min saltos suaves   - 3x12 sentadillas   - 3x10 flexiones   - 3x15 abdominales   - 15 min caminata ligera    \n🍎 *Dieta sugerida:*   Desayuno rico en proteínas + frutas.  ",
+        "replyMarkup": "=none",
+        "forceReply": {},
+        "replyKeyboardOptions": {},
+        "replyKeyboardRemove": {},
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "a65a89e0-d130-4d06-828e-767f230bb37d",
+      "name": "Telegram - Enviar Rutina",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -256
+      ],
+      "webhookId": "98d0236e-3272-414b-b094-2bc5bea4cd05",
+      "credentials": {
+        "telegramApi": {
+          "id": "Sdv0Fuwvk7Nbx7av",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Eres un coach de fitness. Con el JSON siguiente, CREA una rutina corta y motivadora basada PRINCIPALMENTE en “objetivos” y “nivelFitness”.\nSi “rutina” viene vacío, constrúyelo tú. Si viene con contenido, mejóralo. Devuelve SOLO texto plano (Markdown simple, sin JSON).\n\nJSON:\n{\n  \"id\": \"{{$json.id}}\",\n  \"nombre\": \"{{$json.nombre}}\",\n  \"apellido\": \"{{$json.apellido}}\",\n  \"edad\": \"{{$json.edad}}\",\n  \"peso\": \"{{$json.peso}}\",\n  \"altura\": \"{{$json.altura}}\",\n  \"nivelFitness\": \"{{$json.nivelFitness}}\",\n  \"objetivos\": \"{{$json.objetivos}}\",\n  \"rutina\": \"{{$json.rutina}}\",\n  \"dieta\": \"{{$json.dieta}}\",\n  \"desafios\": \"{{$json.desafios}}\",\n  \"motivacion\": \"{{$json.motivacion}}\",\n  \"recordatorios\": \"{{$json.recordatorios}}\",\n  \"fecha\": \"{{$json.fecha}}\"\n}\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres un coach de fitness. Redactas mensajes breves, claros y motivadores. No inventes datos que no estén en el JSON. Usa tono positivo y directo.\n",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -256,
+        -272
+      ],
+      "id": "d7894c09-ab20-41b8-9743-0fcedcb194d2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "maxTokensToSample": 300
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -48
+      ],
+      "id": "72966e86-b571-44b2-906f-eba0dd58d954",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "OFpwTcgpviGBBm81",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook - Coach App": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Append",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Enviar Rutina": {
+      "main": [
+        []
+      ]
+    },
+    "Google Sheets - Append": {
+      "main": [
+        []
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Enviar Rutina",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "46ecced2-d21f-4574-8c7f-f1b7ae5b562f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a22b68cf162b719b0790f0522959f599d73b07a2ee0d213e8b07486f3dcecc2d"
+  },
+  "id": "PYWGtBOtEmdotsxY",
+  "tags": []
+}

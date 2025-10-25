@@ -1,0 +1,96 @@
+{
+  "name": "Coach Ejercicios - Webhook → Sheets → Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "coach-exercises",
+        "responseMode": "onReceived",
+        "responseData": "default",
+        "options": {}
+      },
+      "id": "WebhookNode",
+      "name": "Webhook - Coach",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "<REEMPLAZA_SPREADSHEET_ID>",
+        "range": "Sheet1",
+        "options": {
+          "valueInputMode": "RAW"
+        },
+        "data": [
+          {
+            "values": [
+              "={{ $now.format('YYYY-MM-DD HH:mm') }}",
+              "={{ $json.userId || '' }}",
+              "={{ $json.userName || '' }}",
+              "={{ $json.exercise || '' }}",
+              "={{ $json.duration || '' }}",
+              "={{ $json.calories || '' }}",
+              "={{ $json.notes || '' }}"
+            ]
+          }
+        ]
+      },
+      "id": "SheetsNode",
+      "name": "Google Sheets - Append",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [520, 220],
+      "credentials": {
+        "googleApi": {
+          "id": "<ID_CREDENCIAL_GOOGLE_API>",
+          "name": "<NOMBRE_CREDENCIAL_GOOGLE_API>"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendMessage",
+        "chatId": "<REEMPLAZA_TELEGRAM_CHAT_ID>",
+        "text": "🔥 ¡Buen trabajo, {{$json.userName || 'Atleta'}}! Registraste **{{$json.exercise || 'ejercicio'}}** — {{$json.duration || '0'}} min. ✅",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "TelegramNode",
+      "name": "Telegram - Send Message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [520, 380],
+      "credentials": {
+        "telegramApi": {
+          "id": "<ID_CREDENCIAL_TELEGRAM>",
+          "name": "<NOMBRE_CREDENCIAL_TELEGRAM>"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook - Coach": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Append",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram - Send Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "templateCredsSetup": true
+  }
+}
